@@ -1,0 +1,593 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase | Online Shopping</title>
+    <link rel="stylesheet" href="style.css">
+
+<script
+    type="text/javascript"
+    src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js">
+</script>
+
+<script>
+    emailjs.init({
+        publicKey: "avlP0LxTUgVYGvyQd"
+    });
+</script>
+
+</head>
+<body>
+
+    <header>
+        <h2>ShopEase</h2>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#shop">Shop</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <button id="cart-button">Cart 🛒 (<span id="cart-count">0</span>)</button>
+    </header>
+
+<section id="home" class="hero">
+    <div class="hero-content">
+        <p class="tagline">WELCOME TO SHOPEASE</p>
+
+        <h1>Discover Your<br>Perfect Style</h1>
+
+        <p class="hero-text">
+            Shop the latest trends and discover amazing products
+            at prices you'll love.
+        </p>
+
+        <button class="shop-btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+    Shop Now →
+</button>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=700"
+        alt="Fashion shopping store">
+    </div>
+</section>
+
+<section class="categories">
+    <h2>Shop By Category</h2>
+    <p>Explore our popular collections</p>
+
+    <div class="category-container">
+
+        <div class="category-card" onclick="filterProducts('fashion')">
+            <h3>Fashion</h3>
+            <p>Explore latest styles</p>
+        </div>
+
+        <div class="category-card" onclick="filterProducts('electronics')">
+            <h3>Electronics</h3>
+            <p>Upgrade your lifestyle</p>
+        </div>
+
+        <div class="category-card" onclick="filterProducts('accessories')">
+            <h3>Accessories</h3>
+            <p>Complete your look</p>
+        </div>
+
+    </div>
+</section>
+
+<div class="all-products-btn">
+    <button onclick="showAllProducts()">View All Products</button>
+</div>
+
+
+<section class="products" id="products">
+    <h2>Our Featured Products</h2>
+    <p class="products-subtitle">
+        Discover our best-selling products
+    </p>
+
+    <div class="product-container">
+
+        <div class="product-card" data-category="fashion" >
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Red Sneakers">
+            <h3>Running Shoes</h3>
+            <p>₹1,499</p>
+            <button onclick="addToCart('Running Shoes', 1499)">
+    Add to Cart 🛒
+</button>
+        </div>
+
+<!-- T-Shirt -->
+<div class="product-card" data-category="fashion">
+    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500" alt="T-Shirt">
+    <h3>Classic T-Shirt</h3>
+    <p>₹599</p>
+    <button>Add to Cart 🛒</button>
+</div>
+
+<!-- Jeans -->
+<div class="product-card" data-category="fashion">
+    <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=500" alt="Jeans">
+    <h3>Stylish Jeans</h3>
+    <p>₹1,199</p>
+    <button>Add to Cart 🛒</button>
+</div>
+
+<!-- Hoodie -->
+<div class="product-card" data-category="fashion">
+    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500" alt="Hoodie">
+    <h3>Premium Hoodie</h3>
+    <p>₹999</p>
+    <button>Add to Cart 🛒</button>
+</div>
+
+<!-- Sweater -->
+<div class="product-card" data-category="fashion">
+    <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500" alt="Sweater">
+    <h3>Winter Sweater</h3>
+    <p>₹1,299</p>
+    <button>Add to Cart 🛒</button>
+</div>
+
+
+        <div class="product-card"data-category="accessories">
+            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500" alt="Handbag">
+            <h3>Stylish Handbag</h3>
+            <p>₹1,999</p>
+            <button onclick="addToCart('Stylish Handbag', 1999)">
+    Add to Cart 🛒
+</button>
+        </div>
+
+<!-- Sunglasses -->
+<div class="product-card" data-category="accessories">
+    <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500" alt="Sunglasses">
+    <h3>Stylish Sunglasses</h3>
+    <p>₹799</p>
+    <button>Add to Cart 🛒</button>
+</div>
+
+<!-- Wallet -->
+<div class="product-card" data-category="accessories">
+    <img src="https://images.unsplash.com/photo-1627123424574-724758594e93?w=500" alt="Wallet">
+    <h3>Premium Wallet</h3>
+    <p>₹699</p>
+    <button>Add to Cart 🛒</button>
+</div>
+
+
+        <div class="product-card"data-category="electronics">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Headphones">
+            <h3>Headphones</h3>
+            <p>₹2,499</p>
+            <button onclick="addToCart('Headphones', 2499)">
+    Add to Cart 🛒
+</button>
+        </div>
+
+        <div class="product-card" data-category="electronics">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Watch">
+            <h3>Smart Watch</h3>
+            <p>₹2,999</p>
+            <button onclick="addToCart('Smart Watch', 2999)">
+    Add to Cart 🛒
+</button>
+        </div>
+        
+<!-- Smart TV -->
+<div class="product-card" data-category="electronics">
+    <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=500" alt="Smart TV">
+    <h3>Smart LED TV</h3>
+    <p>₹24,999</p>
+    <button>Add to Cart 🛒</button>
+</div>
+
+<!-- Mobile Phone -->
+<div class="product-card" data-category="electronics">
+    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500" alt="Mobile Phone">
+    <h3>Premium Smartphone</h3>
+    <p>₹14,999</p>
+    <button>Add to Cart 🛒</button>
+</div>
+
+<!-- Camera -->
+<div class="product-card" data-category="electronics">
+    <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500" alt="Camera">
+    <h3>Digital Camera</h3>
+    <p>₹19,999</p>
+    <button>Add to Cart 🛒</button>
+</div>
+
+    
+</section>
+
+<section id="about" class="about-section">
+    <h2>About ShopEase</h2>
+    <p>
+        Welcome to ShopEase! We bring you the latest fashion,
+        electronics and accessories at amazing prices.
+        Our goal is to make online shopping easy, affordable
+        and enjoyable for everyone.
+    </p>
+    <h3>Why Choose Us?</h3>
+    <p>Quality Products | Best Prices | Happy Shopping</p>
+</section>
+
+<section id="contact" class="contact-section">
+    <h2>Contact Us</h2>
+    <p>We would love to hear from you!</p>
+
+    
+<form id="contact-form">
+
+    <input
+        type="text"
+        name="name"
+        placeholder="Your Name"
+        required
+    >
+
+    <input
+        type="email"
+        name="email"
+        placeholder="Your Email"
+        required
+    >
+
+    <textarea
+        name="message"
+        placeholder="Your Message"
+        required
+    ></textarea>
+
+    <button type="submit">Send Message</button>
+
+</form>
+
+</section>
+
+
+<section class="cart-section" id="shopping-cart">
+
+    <h2>Your Shopping Cart 🛒</h2>
+
+    <div id="cart-items">
+        <p class="empty-cart">Your cart is empty!</p>
+    </div>
+
+    <div class="cart-total">
+        <h3>Total: ₹<span id="cart-total">0</span></h3>
+        <button id="checkout-btn">
+    Proceed to Checkout →
+</button>
+    </div>
+
+<!-- Checkout Form -->
+<div id="checkout-form" style="display: none;">
+
+    <h2>Checkout Details</h2>
+
+    <form id="order-form">
+
+        <input type="text" id="customer-name"
+        placeholder="Your Full Name" required>
+
+        <input type="email" id="customer-email"
+        placeholder="Your Email" required>
+
+        <textarea id="customer-address"
+        placeholder="Your Full Address" required></textarea>
+
+        <button type="submit">Place Order</button>
+
+    </form>
+
+</div>
+
+
+</section>
+<script>
+let cart = [];
+let total  = 0;
+
+
+const cartItems = document.getElementById("cart-items");
+const cartTotal = document.getElementById("cart-total");
+const cartCount = document.getElementById("cart-count");
+
+const productCards = document.querySelectorAll(".product-card");
+
+productCards.forEach(function(card) {
+
+    const button = card.querySelector("button");
+
+    button.addEventListener("click", function() {
+
+        const name = card.querySelector("h3").textContent;
+        const price = Number(
+            card.querySelector("p").textContent.replace(/[₹,]/g, "")
+        );
+
+        const image = card.querySelector("img").src;
+
+        const existingProduct = cart.find(
+            item => item.name === name
+        );
+
+        if (existingProduct) {
+            existingProduct.quantity++;
+        } else {
+            cart.push({
+                name: name,
+                price: price,
+                image: image,
+                quantity: 1
+            });
+        }
+
+        button.textContent = "Added ✓";
+
+        setTimeout(function() {
+            button.textContent = "Add to Cart";
+        }, 1000);
+
+        displayCart();
+    });
+
+});
+
+function displayCart() {
+
+    cartItems.innerHTML = "";
+
+    let total = 0;
+    let count = 0;
+
+    if (cart.length === 0) {
+        cartItems.innerHTML =
+            '<p class="empty-cart">Your cart is empty!</p>';
+    }
+
+    cart.forEach(function(item, index) {
+
+        total += item.price * item.quantity;
+        count += item.quantity;
+
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                <img src="${item.image}" alt="${item.name}">
+
+                <div>
+                    <h3>${item.name}</h3>
+                    <p>₹${item.price}</p>
+                    <p>Quantity: ${item.quantity}</p>
+                </div>
+
+                <button onclick="removeProduct(${index})">
+                    Remove
+                </button>
+            </div>
+        `;
+    });
+
+    cartTotal.textContent = total.toLocaleString("en-IN");
+    cartCount.textContent = count;
+}
+
+function removeProduct(index) {
+
+    cart.splice(index, 1);
+
+    displayCart();
+}
+
+function filterProducts(category) {
+
+    const products = document.querySelectorAll(".product-card");
+
+    products.forEach(function(product) {
+
+        if (product.dataset.category === category) {
+            product.style.display = "block";
+        } else {
+            product.style.display = "none";
+        }
+
+    });
+
+
+    document.getElementById("products").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function showAllProducts() {
+
+    const products = document.querySelectorAll(".product-card");
+
+    products.forEach(function(product) {
+        product.style.display = "block";
+    });
+
+    document.getElementById("products").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+
+document.getElementById("cart-button").addEventListener("click", function() {
+
+    document.getElementById("shopping-cart").scrollIntoView({
+        behavior: "smooth"
+    });
+
+});
+document.getElementById("checkout-btn").addEventListener("click", function() {
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    const checkoutForm = document.getElementById("checkout-form");
+
+    checkoutForm.style.display = "block";
+
+    checkoutForm.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+});
+
+document.getElementById("order-form").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    const name = document.getElementById("customer-name").value;
+
+    alert("Thank you " + name + "! Your order has been placed successfully.");
+
+    cart = [];
+
+    displayCart();
+
+    document.getElementById("order-form").reset();
+
+    document.getElementById("checkout-form").style.display = "none";
+
+});
+
+</script>
+
+<!-- Shopping Cart Section -->
+<section class="cart-section" id="cart">
+    <h2>My Shopping Cart 🛒</h2>
+
+    <div id="cart-items">
+        Your cart is empty.
+    </div>
+
+    <h3>Total: ₹<span id="cart-total">0</span></h3>
+</section>
+
+
+<script>
+letcart = [];
+let total = 0;
+
+function addToCart(name, price) {
+    cart.push({ name, price });
+    displayCart();
+}
+
+function displayCart() {
+    const cartItems = document.getElementById("cart-items");
+    const cartTotal = document.getElementById("cart-total");
+
+    cartItems.innerHTML = "";
+    total = 0;
+
+    cart.forEach((item, index) => {
+        total += item.price;
+
+        cartItems.innerHTML += `
+            <p>
+                ${item.name} - ₹${item.price}
+                <button onclick="removeFromCart(${index})">
+                    Remove
+                </button>
+            </p>
+        `;
+    });
+
+    cartTotal.textContent = total;
+
+    if (cart.length === 0) {
+        cartItems.textContent = "Your cart is empty.";
+    }
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    displayCart();
+}
+
+
+</script>
+
+<script>
+const contactForm = document.getElementById("contact-form");
+
+contactForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const button = contactForm.querySelector("button");
+    const oldText = button.textContent;
+
+    button.disabled = true;
+    button.textContent = "Sending...";
+
+    try {
+
+        await emailjs.sendForm(
+            "service_it1plpi",
+            "template_omz4z2h",
+            contactForm
+        );
+
+        alert("Thank you! Your message has been sent successfully.");
+
+        contactForm.reset();
+
+    } catch (error) {
+
+        console.error("EmailJS Error:", error);
+
+        alert("Message sending failed. Please try again.");
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = oldText;
+
+    }
+
+});
+</script>
+
+
+<!-- ShopEase Footer -->
+
+<footer>
+    <h2>ShopEase</h2>
+
+    <p>Your One-Stop Shopping Destination!</p>
+
+    <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#shopping-cart">Cart</a>
+    </div>
+
+    <p class="copyright">
+        © 2026 ShopEase. All Rights Reserved.
+    </p>
+</footer>
+
+</body>
+
+
+</body>
+</html>
